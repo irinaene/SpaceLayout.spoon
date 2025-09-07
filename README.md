@@ -1,1 +1,10 @@
 # SpaceLayout.spoon
+
+Hammerspoon menubar to show the layout and number of windows on the currently focused Mission Control space[^1].
+
+Requires `yabai` and `hammerspoon`.
+
+---
+Inspired by [ActiveSpace.spoon](https://github.com/mogenson/ActiveSpace.spoon) developed by [Michael Mogenson](https://github.com/mogenson).
+
+[^1]: Uses `yabai` under the hood to query for the needed information.
