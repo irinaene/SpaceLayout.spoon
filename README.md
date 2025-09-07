@@ -4,6 +4,21 @@ Hammerspoon menubar to show the layout and number of windows on the currently fo
 
 Requires `yabai` and `hammerspoon`.
 
+## Usage
+
+Get the code:
+```bash
+git clone https://github.com/irinaene/SpaceLayout.spoon.git ~/.hammerspoon/Spoons/
+```
+
+Add the following to `~/.hammerspoon/init.lua`:
+```lua
+SpaceLayout = hs.loadSpoon("SpaceLayout")
+SpaceLayout:start()
+```
+
+Note: The code doesn't currently handle the case where you use `yabai` to change the layout of the focused space. In order to update the menubar, you have to move away from the space, then back to it.
+
 ---
 Inspired by [ActiveSpace.spoon](https://github.com/mogenson/ActiveSpace.spoon) developed by [Michael Mogenson](https://github.com/mogenson).
 
