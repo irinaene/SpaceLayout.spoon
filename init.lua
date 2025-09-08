@@ -60,6 +60,8 @@ local function build_title()
     local label_wct = string.gsub(win_count, "\n", "")
     -- add everything to table
     table.insert(title, " ")
+    table.insert(title, space_index)
+    table.insert(title, " ")
     table.insert(title, "[" .. label_wct .. "]")
 
     -- final result
