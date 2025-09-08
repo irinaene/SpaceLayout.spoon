@@ -17,7 +17,7 @@ SpaceLayout = hs.loadSpoon("SpaceLayout")
 SpaceLayout:start()
 ```
 
-Note: The code doesn't currently handle the case where you use `yabai` to change the layout of the focused space. In order to update the menubar, you have to move away from the space, then back to it.
+Note: The code doesn't currently handle the case where you use `yabai` to change the layout of the focused space. In order to update the menubar, you can move away from the space, then back to it or create/destroy a window on the space.
 
 ---
 Inspired by [ActiveSpace.spoon](https://github.com/mogenson/ActiveSpace.spoon) developed by [Michael Mogenson](https://github.com/mogenson).
