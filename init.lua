@@ -11,6 +11,13 @@ SpaceLayout.license  = "MIT - https://opensource.org/licenses/MIT"
 -- assumes yabai installed via homebrew
 SpaceLayout.yabai_path = "$(brew --prefix)/bin/yabai"
 
+--  helper functions
+local function run_yabai_cmd(cmd)
+    local output = hs.execute(cmd, false)
+    local label = string.gsub(output, "\n", "")
+
+    return label
+end
 
 local function get_space_index()
     -- get the index of the focused space
