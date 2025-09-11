@@ -20,27 +20,13 @@ local function run_yabai_cmd(cmd)
 end
 
 local function get_space_index()
-    -- get the index of the focused space
-    -- e.g.Desktop 1 -> index = 1, Desktop 2 -> index = 2
-
-    -- requires looping through the table of screeUUID : spaceID
-    local spaces_layout = hs.spaces.allSpaces()
-    local num_spaces = 0 -- need to account for already seen spaces
     -- ID of currently focused space
     local focused_space = hs.spaces.focusedSpace()
-    local focused_index = 0
 
-    for _, screen in ipairs(hs.screen.allScreens()) do
-        local screen_uuid = screen:getUUID()
-        for i, space in ipairs(spaces_layout[screen_uuid]) do
-            if space == focused_space then
-                focused_index = i + num_spaces
-            end
-        end
-        num_spaces = num_spaces + #spaces_layout[screen_uuid]
-    end
+    local query = SpaceLayout.yabai_path .. " -m query --spaces | jq '.[] | select(.id == %d) | .index'"
+    local fmt_query = string.format(query, focused_space)
 
-    return focused_index
+    return run_yabai_cmd(fmt_query)
 end
 
 local function build_title()
