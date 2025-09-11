@@ -55,28 +55,24 @@ local function build_title()
 
     local title = {} -- hold the final strings for display
 
-    -- get space index and query for needed info using yabai
-    local space_index = tostring(get_space_index())
-    -- command to get space layout: bsp / float / stack
-    local layout_cmd_pre = SpaceLayout.yabai_path .. " -m query --spaces --space "
-    local layout_cmd_suf = " | jq '.type' | tr -d '\"'"
-    local layout_cmd = layout_cmd_pre .. space_index .. layout_cmd_suf
-    -- command to get number of windows on space
-    local count_cmd_pre = SpaceLayout.yabai_path .. " -m query --windows --space "
-    local count_cmd_suf = " | jq '.[].id' | wc -l | tr -d ' '"
-    local count_cmd = count_cmd_pre .. space_index .. count_cmd_suf
-    -- run the query commands
-    local layout = hs.execute(layout_cmd, false)
-    local win_count = hs.execute(count_cmd, false)
+    -- get space index
+    local space_index = get_space_index()
+    -- get space layout: bsp / float / stack
+    local label_layout = get_space_layout(space_index)
+    -- get number of windows on space
+    local label_wct = get_space_win_count(space_index)
+    -- get the number of windows in stack mode
+    local label_stack = get_space_stack_count(space_index)
 
-    -- previous results have newline at end, need to get rid of it
-    local label_layout = string.gsub(layout, "\n", "")
-    local label_wct = string.gsub(win_count, "\n", "")
     -- add everything to table
     table.insert(title, " ")
     table.insert(title, space_index)
     table.insert(title, " ")
     table.insert(title, "[" .. label_wct .. "]")
+    -- add a little indicator if there are stacked windows on space
+    if label_stack ~= "0" then
+        table.insert(title, "*")
+    end
 
     -- final result
     return table.concat(title), label_layout
