@@ -95,6 +95,19 @@ local function get_icon(layout)
     return iconPath
 end
 
+local function set_layout(layout, menu)
+    -- construct yabai command to change layout
+    local cmd = string.format("yabai -m space --layout %s", layout)
+    hs.execute(cmd, false)
+    -- osd message to acknowledge layout change
+    local msg = string.format("Layout: %s", layout)
+    hs.alert.show(msg)
+
+    -- change menubar icon
+    local icon = get_icon(layout)
+    menu:setIcon(icon)
+end
+
 function SpaceLayout:start()
     self.menu = hs.menubar.new()
     -- set title
@@ -103,6 +116,11 @@ function SpaceLayout:start()
     -- set icon
     local icon = get_icon(layout)
     self.menu:setIcon(icon)
+    -- set dropdown menu
+    local menuTable = { { title = "Set layout to bsp", fn = function() set_layout("bsp", self.menu) end },
+    { title = "Set layout to stack", fn = function() set_layout("stack", self.menu) end },
+    { title = "Set layout to float", fn = function() set_layout("float", self.menu) end }, }
+    self.menu:setMenu(menuTable)
 
     -- watch for changes in currently focused space
     self.space_watcher = hs.spaces.watcher.new(function()
