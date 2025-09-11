@@ -29,6 +29,27 @@ local function get_space_index()
     return run_yabai_cmd(fmt_query)
 end
 
+local function get_space_layout(space_index)
+    local query = SpaceLayout.yabai_path .. " -m query --spaces --space %d | jq '.type' | tr -d '\"'"
+    local fmt_query = string.format(query, space_index)
+
+    return run_yabai_cmd(fmt_query)
+end
+
+local function get_space_win_count(space_index)
+    local query = SpaceLayout.yabai_path .. " -m query --windows --space %d | jq '.[].id' | wc -l | tr -d ' '"
+    local fmt_query = string.format(query, space_index)
+
+    return run_yabai_cmd(fmt_query)
+end
+
+local function get_space_stack_count(space_index)
+    local query = SpaceLayout.yabai_path .. " -m query --windows --space %d | jq '.[] | select(.\"stack-index\" > 0) | .id' | wc -l | tr -d ' '"
+    local fmt_query = string.format(query, space_index)
+
+    return run_yabai_cmd(fmt_query)
+end
+
 local function build_title()
     -- build the title that will be shown in the menubar
 
