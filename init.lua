@@ -69,8 +69,8 @@ local function build_title()
     table.insert(title, space_index)
     table.insert(title, " ")
     table.insert(title, "[" .. label_wct .. "]")
-    -- add a little indicator if there are stacked windows on space
-    if label_stack ~= "0" then
+    -- add a little indicator if there are stacked windows on bsp space
+    if (label_stack ~= "0") and (label_layout == "bsp") then
         table.insert(title, "*")
     end
 
