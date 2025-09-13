@@ -39,7 +39,6 @@ local function get_space_layout(space_index)
 end
 
 local function get_space_win_count(space_index)
-    -- local query = SpaceLayout.yabai_path .. " -m query --windows --space %d | jq '.[].id' | wc -l | tr -d ' '"
     local query = SpaceLayout.yabai_path .. " -m query --windows id --space %d | jq -s '.[] | length' "
     local fmt_query = string.format(query, space_index)
 
@@ -47,7 +46,6 @@ local function get_space_win_count(space_index)
 end
 
 local function get_space_stack_count(space_index)
-    -- local query = SpaceLayout.yabai_path .. " -m query --windows --space %d | jq '.[] | select(.\"stack-index\" > 0) | .id' | wc -l | tr -d ' '"
     local query = SpaceLayout.yabai_path .. " -m query --windows stack-index --space %d | jq 'map(select(.\"stack-index\" > 0)) | length' "
     local fmt_query = string.format(query, space_index)
 
@@ -71,15 +69,16 @@ local function build_title()
     -- add everything to table
     table.insert(title, " ")
     table.insert(title, space_index)
-    table.insert(title, " ")
-    table.insert(title, "[" .. label_wct .. "]")
-    -- add a little indicator if there are stacked windows on bsp space
-    if (label_stack ~= "0") and (label_layout == "bsp") then
-        table.insert(title, "*")
+    -- add a little + indicator if there are stacked windows on space
+    local stack_indicator = "-"
+    if (label_stack ~= "0") then
+        stack_indicator = "+"
     end
+    table.insert(title, string.format("[%s|%s]", label_wct, stack_indicator))
 
     -- final result
-    return table.concat(title), label_layout
+    local title = table.concat(title), label_layout
+    return hs.styledtext.new(title, {font={name="Menlo-Regular"}}), label_layout
 end
 
 local function get_icon(layout)
