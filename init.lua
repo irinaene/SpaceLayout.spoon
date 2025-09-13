@@ -23,28 +23,32 @@ local function get_space_index()
     -- ID of currently focused space
     local focused_space = hs.spaces.focusedSpace()
 
-    local query = SpaceLayout.yabai_path .. " -m query --spaces | jq '.[] | select(.id == %d) | .index'"
+    -- only query for needed fields: https://github.com/koekeishiya/yabai/issues/2655#issuecomment-3131563035
+    local query = SpaceLayout.yabai_path .. " -m query --spaces id,index | jq '.[] | select(.id == %d) | .index' "
     local fmt_query = string.format(query, focused_space)
 
     return run_yabai_cmd(fmt_query)
 end
 
 local function get_space_layout(space_index)
-    local query = SpaceLayout.yabai_path .. " -m query --spaces --space %d | jq '.type' | tr -d '\"'"
+    -- jq -r : get raw strings
+    local query = SpaceLayout.yabai_path .. " -m query --spaces type --space %d | jq -r '.type' "
     local fmt_query = string.format(query, space_index)
 
     return run_yabai_cmd(fmt_query)
 end
 
 local function get_space_win_count(space_index)
-    local query = SpaceLayout.yabai_path .. " -m query --windows --space %d | jq '.[].id' | wc -l | tr -d ' '"
+    -- local query = SpaceLayout.yabai_path .. " -m query --windows --space %d | jq '.[].id' | wc -l | tr -d ' '"
+    local query = SpaceLayout.yabai_path .. " -m query --windows id --space %d | jq -s '.[] | length' "
     local fmt_query = string.format(query, space_index)
 
     return run_yabai_cmd(fmt_query)
 end
 
 local function get_space_stack_count(space_index)
-    local query = SpaceLayout.yabai_path .. " -m query --windows --space %d | jq '.[] | select(.\"stack-index\" > 0) | .id' | wc -l | tr -d ' '"
+    -- local query = SpaceLayout.yabai_path .. " -m query --windows --space %d | jq '.[] | select(.\"stack-index\" > 0) | .id' | wc -l | tr -d ' '"
+    local query = SpaceLayout.yabai_path .. " -m query --windows stack-index --space %d | jq 'map(select(.\"stack-index\" > 0)) | length' "
     local fmt_query = string.format(query, space_index)
 
     return run_yabai_cmd(fmt_query)
