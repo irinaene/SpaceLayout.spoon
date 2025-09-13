@@ -2,7 +2,7 @@
 
 Hammerspoon menubar to show the layout and number of windows on the currently focused Mission Control space[^1].
 
-Requires `yabai` and `hammerspoon`.
+Requires `hammerspoon`, `yabai`, and `jq`.
 
 ## Usage
 
